@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("-k", type=int, default=5, help="cutoff for retrieval metrics")
     run.add_argument("--no-judge", action="store_true", help="retrieval metrics only, no API calls")
     run.add_argument("--json", action="store_true", help="print summary and per-row scores as JSON")
+    run.add_argument("--markdown", action="store_true", help="print the summary as a Markdown table")
     args = parser.parse_args(argv)
 
     examples = load_jsonl(args.dataset)
@@ -26,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     report = evaluate(examples, llm, k=args.k, judge=not args.no_judge)
     if args.json:
         print(json.dumps({"summary": report.summary, "rows": report.rows}, indent=2))
+    elif args.markdown:
+        print(report.to_markdown())
     else:
         print(report.to_text())
     return 0
