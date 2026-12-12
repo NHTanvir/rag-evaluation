@@ -78,6 +78,7 @@ print(report.summary)   # {'answer_relevance': 1.0, 'faithfulness': 1.0, 'mrr': 
 | `ndcg@k` | ranking quality, rewarding relevant passages near the top | same |
 | `faithfulness` | share of answer claims supported by the contexts (hallucination check) | `answer`, `contexts` |
 | `answer_relevance` | how directly the answer addresses the question | `answer` |
+| `answer_correctness` | agreement with a reference (golden) answer | `answer`, `reference` |
 
 ## How is it different from Ragas or DeepEval?
 

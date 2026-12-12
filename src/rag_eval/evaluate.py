@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass, field
 
 from .dataset import Example
-from .judge import answer_relevance, faithfulness
+from .judge import answer_correctness, answer_relevance, faithfulness
 from .llm import LLM, ClaudeLLM
 from .metrics import retrieval_scores
 
@@ -41,6 +41,10 @@ def score_example(example: Example, llm: LLM | None, k: int = 5, judge: bool = T
         if example.contexts:
             row["faithfulness"] = faithfulness(llm, example.answer, example.contexts).score
         row["answer_relevance"] = answer_relevance(llm, example.question, example.answer)
+        if example.reference:
+            row["answer_correctness"] = answer_correctness(
+                llm, example.question, example.answer, example.reference
+            )
     return row
 
 
