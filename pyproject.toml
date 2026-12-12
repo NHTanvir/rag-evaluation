@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-evaluation"
+version = "0.1.0"
+description = "RAG evaluation in Python: retrieval metrics (hit rate, MRR, nDCG) and LLM-as-a-judge answer metrics (faithfulness, relevance) with Claude."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "NHTanvir" }]
+keywords = ["rag", "rag-evaluation", "llm-evaluation", "llm-as-a-judge", "faithfulness", "mrr", "ndcg", "claude", "anthropic"]
+dependencies = ["anthropic>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rag-eval = "rag_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/NHTanvir/rag-evaluation"
+Issues = "https://github.com/NHTanvir/rag-evaluation/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_eval"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
