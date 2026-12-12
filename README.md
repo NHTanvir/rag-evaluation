@@ -67,6 +67,10 @@ report = evaluate([
 print(report.summary)   # {'answer_relevance': 1.0, 'faithfulness': 1.0, 'mrr': 0.5, ...}
 ```
 
+### Markdown reports for CI
+
+`rag-eval run data.jsonl --markdown` prints the summary as a GitHub-flavoured table — append it to `$GITHUB_STEP_SUMMARY` or post it as a PR comment to review RAG quality alongside code changes.
+
 ## Metrics
 
 | Metric | Measures | Needs |

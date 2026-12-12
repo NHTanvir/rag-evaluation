@@ -31,6 +31,12 @@ class Report:
         lines += [f"{key:<{width}}  {value:.3f}" for key, value in self.summary.items()]
         return "\n".join(lines + [f"\n{len(self.rows)} examples"])
 
+    def to_markdown(self) -> str:
+        """GitHub-flavoured Markdown table for PR comments or ``$GITHUB_STEP_SUMMARY``."""
+        lines = ["| Metric | Mean |", "|---|---|"]
+        lines += [f"| `{key}` | {value:.3f} |" for key, value in self.summary.items()]
+        return "\n".join(lines + ["", f"_{len(self.rows)} examples_"])
+
 
 def score_example(example: Example, llm: LLM | None, k: int = 5, judge: bool = True) -> dict[str, float]:
     """Retrieval metrics when ids are given, judge metrics when an answer is given."""
