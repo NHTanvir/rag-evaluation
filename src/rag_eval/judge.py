@@ -72,3 +72,24 @@ def answer_relevance(llm: LLM, question: str, answer: str) -> float:
     if not isinstance(score, (int, float)) or not 1 <= score <= 5:
         return math.nan
     return (score - 1) / 4
+
+
+CORRECTNESS_PROMPT = """Compare the answer with the reference answer and rate how well their facts agree.
+
+Question: {question}
+
+Reference answer: {reference}
+
+Answer: {answer}
+
+Scale: 1 = contradicts or misses the reference, 3 = partially matches, 5 = states all reference facts.
+Reply with only JSON: {{"score": 4, "reason": "one sentence"}}"""
+
+
+def answer_correctness(llm: LLM, question: str, answer: str, reference: str) -> float:
+    """Agreement with a reference answer: judge score 1-5 mapped to 0-1 (NaN if the reply is unusable)."""
+    prompt = CORRECTNESS_PROMPT.format(question=question, reference=reference, answer=answer)
+    score = parse_json(llm.complete(SYSTEM, prompt, effort="medium", max_tokens=4000)).get("score")
+    if not isinstance(score, (int, float)) or not 1 <= score <= 5:
+        return math.nan
+    return (score - 1) / 4

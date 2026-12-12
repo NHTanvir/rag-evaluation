@@ -2,7 +2,7 @@
 
 from .dataset import Example, load_jsonl
 from .evaluate import Report, evaluate, score_example
-from .judge import Faithfulness, answer_relevance, faithfulness
+from .judge import Faithfulness, answer_correctness, answer_relevance, faithfulness
 from .llm import LLM, ClaudeLLM
 from .metrics import hit_rate, ndcg, precision, recall, reciprocal_rank, retrieval_scores
 
@@ -14,6 +14,7 @@ __all__ = [
     "Example",
     "Faithfulness",
     "Report",
+    "answer_correctness",
     "answer_relevance",
     "evaluate",
     "faithfulness",
