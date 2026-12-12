@@ -17,13 +17,14 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="score a JSONL dataset")
     run.add_argument("dataset")
     run.add_argument("-k", type=int, default=5, help="cutoff for retrieval metrics")
+    run.add_argument("--workers", type=int, default=4, help="parallel judge calls (default: 4)")
     run.add_argument("--no-judge", action="store_true", help="retrieval metrics only, no API calls")
     run.add_argument("--json", action="store_true", help="print summary and per-row scores as JSON")
     args = parser.parse_args(argv)
 
     examples = load_jsonl(args.dataset)
     llm = ClaudeLLM(args.model) if args.model and not args.no_judge else None
-    report = evaluate(examples, llm, k=args.k, judge=not args.no_judge)
+    report = evaluate(examples, llm, k=args.k, judge=not args.no_judge, workers=args.workers)
     if args.json:
         print(json.dumps({"summary": report.summary, "rows": report.rows}, indent=2))
     else:
