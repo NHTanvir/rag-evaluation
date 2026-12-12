@@ -98,6 +98,8 @@ print(report.summary)   # {'answer_relevance': 1.0, 'faithfulness': 1.0, 'mrr': 
 
 **Can I run it without an API key?** Yes — `--no-judge` computes retrieval metrics only.
 
+**Can it fail a CI build when quality drops?** Yes: `rag-eval run data.jsonl --fail-under faithfulness=0.9 --fail-under recall@5=0.8` exits with code 1 and prints which metrics missed their threshold.
+
 **Which model is the judge?** `claude-opus-5-5` by default; override with `--model` or `RAG_EVAL_MODEL`.
 
 ## Limitations
