@@ -1,0 +1,2 @@
+{"question": "Where is the Eiffel Tower?", "answer": "The Eiffel Tower is in Paris, France.", "contexts": ["The Eiffel Tower is a wrought-iron tower in Paris, France."], "retrieved_ids": ["doc-paris", "doc-rome"], "relevant_ids": ["doc-paris"]}
+{"question": "When was the Eiffel Tower completed?", "answer": "It was completed in 1889 and repainted gold in 2020.", "contexts": ["The tower was completed in 1889 for the World's Fair."], "retrieved_ids": ["doc-rome", "doc-history"], "relevant_ids": ["doc-history"]}

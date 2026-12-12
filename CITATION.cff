@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rag-evaluation: RAG evaluation with retrieval metrics and Claude LLM-as-a-judge"
+authors:
+  - name: "NHTanvir"
+repository-code: "https://github.com/NHTanvir/rag-evaluation"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-12
+keywords:
+  - rag
+  - rag-evaluation
+  - llm-as-a-judge
+  - faithfulness
+  - claude
