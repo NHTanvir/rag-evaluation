@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from .dataset import Example
@@ -44,8 +45,13 @@ def score_example(example: Example, llm: LLM | None, k: int = 5, judge: bool = T
     return row
 
 
-def evaluate(examples: list[Example], llm: LLM | None = None, k: int = 5, judge: bool = True) -> Report:
-    """Score every example; Claude is only created when judge metrics are needed."""
+def evaluate(
+    examples: list[Example], llm: LLM | None = None, k: int = 5, judge: bool = True, workers: int = 1
+) -> Report:
+    """Score every example, judging on ``workers`` threads; Claude is only created when needed."""
     if judge and llm is None and any(e.answer for e in examples):
         llm = ClaudeLLM()
-    return Report([score_example(example, llm, k, judge) for example in examples])
+    if workers <= 1:
+        return Report([score_example(example, llm, k, judge) for example in examples])
+    with ThreadPoolExecutor(workers) as pool:
+        return Report(list(pool.map(lambda example: score_example(example, llm, k, judge), examples)))

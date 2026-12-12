@@ -104,7 +104,7 @@ print(report.summary)   # {'answer_relevance': 1.0, 'faithfulness': 1.0, 'mrr': 
 
 - Binary relevance labels only (no graded relevance).
 - LLM judges are not perfect; spot-check unsupported claims before acting on them.
-- Judge calls run sequentially.
+- Judge calls run on 4 threads by default (`--workers`); raise it carefully to stay within your API rate limits.
 
 ## Contributing
 
